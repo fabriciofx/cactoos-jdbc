@@ -14,7 +14,6 @@ jobs:
   java-sonar-test:
     uses: fabriciofx/github-workflows/.github/workflows/java-sonar-template.yml@main
     secrets:
-      gh_token: ${{ secrets.GITHUB_TOKEN }}
       sr_token: ${{ secrets.SONAR_TOKEN }}
       sr_organization: ${{ secrets.SONAR_ORGANIZATION }}
       sr_project_key: ${{ secrets.SONAR_PROJECT_KEY }}
