@@ -17,6 +17,7 @@ import com.github.fabriciofx.cactoos.jdbc.statement.Insert;
 import com.github.fabriciofx.cactoos.jdbc.statement.Select;
 import com.github.fabriciofx.cactoos.jdbc.statement.Update;
 import com.github.fabriciofx.fake.db.source.H2Source;
+import com.github.fabriciofx.fake.db.text.RandomName;
 import com.github.fabriciofx.fake.logger.FakeLogger;
 import java.sql.ResultSet;
 import java.time.LocalDate;
@@ -38,9 +39,10 @@ final class LoggedTest {
 
     @Test
     void logSourceAndSessionsStatements() throws Exception {
+        final String database = new RandomName().asString();
         final FakeLogger logger = new FakeLogger();
         final Source source = new Logged(
-            new NoAuth(new H2Source("testdb")),
+            new NoAuth(new H2Source(database)),
             "test",
             logger
         );
@@ -56,7 +58,7 @@ final class LoggedTest {
             "must log source and sessions",
             new HasString(
                 """
-                [test] Source retrieve url: 'jdbc:h2:mem:testdb'
+                [test] Source retrieve url: 'jdbc:h2:mem:%s'
                 [test] Source retrieve password: '********'
                 [test] Session[#0] opened
                 [test] Session[#0] autocommit disabled
@@ -64,7 +66,7 @@ final class LoggedTest {
                 [test] Session[#1] autocommit enabled
                 [test] Session[#0] closed
                 [test] Session[#1] closed
-                """
+                """.formatted(database)
             ),
             new Matches<>(
                 new Replaced(
@@ -80,7 +82,7 @@ final class LoggedTest {
     void logAllSelectSteps() throws Exception {
         final FakeLogger logger = new FakeLogger();
         final Source source = new Logged(
-            new NoAuth(new H2Source("testdb")),
+            new NoAuth(new H2Source(new RandomName().asString())),
             "test",
             logger
         );

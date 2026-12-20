@@ -10,6 +10,7 @@ import com.github.fabriciofx.cactoos.jdbc.source.Logged;
 import com.github.fabriciofx.cactoos.jdbc.source.NoAuth;
 import com.github.fabriciofx.cactoos.jdbc.statement.Update;
 import com.github.fabriciofx.fake.db.source.H2Source;
+import com.github.fabriciofx.fake.db.text.RandomName;
 import com.github.fabriciofx.fake.logger.FakeLogger;
 import java.util.logging.Logger;
 import org.cactoos.text.TextOf;
@@ -33,7 +34,7 @@ final class LoggedTest {
         final Logger logger = new FakeLogger();
         try (
             Session session = new Logged(
-                new NoAuth(new H2Source("testdb")),
+                new NoAuth(new H2Source(new RandomName().asString())),
                 "test",
                 logger
             ).session()
