@@ -6,9 +6,9 @@ package com.github.fabriciofx.cactoos.jdbc.phonebook.sql;
 
 import com.github.fabriciofx.cactoos.jdbc.phonebook.Contact;
 import com.github.fabriciofx.cactoos.jdbc.source.NoAuth;
-import com.github.fabriciofx.fake.server.Server;
-import com.github.fabriciofx.fake.server.db.script.SqlScript;
-import com.github.fabriciofx.fake.server.db.server.H2Server;
+import com.github.fabriciofx.fake.db.Server;
+import com.github.fabriciofx.fake.db.script.SqlScript;
+import com.github.fabriciofx.fake.db.server.H2Server;
 import com.jcabi.matchers.XhtmlMatchers;
 import javax.sql.DataSource;
 import org.cactoos.io.ResourceOf;
@@ -24,7 +24,7 @@ final class SqlPhonesTest {
     @Test
     void getsPhoneAtIndex() throws Exception {
         try (
-            Server<DataSource> server = new H2Server(
+            Server<? extends DataSource> server = new H2Server(
                 new SqlScript(
                     new ResourceOf("phonebook/phonebook-h2.sql")
                 )

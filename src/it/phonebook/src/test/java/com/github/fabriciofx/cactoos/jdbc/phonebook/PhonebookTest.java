@@ -8,9 +8,9 @@ import com.github.fabriciofx.cactoos.jdbc.Page;
 import com.github.fabriciofx.cactoos.jdbc.Source;
 import com.github.fabriciofx.cactoos.jdbc.phonebook.sql.SqlPhonebook;
 import com.github.fabriciofx.cactoos.jdbc.source.NoAuth;
-import com.github.fabriciofx.fake.server.Server;
-import com.github.fabriciofx.fake.server.db.script.SqlScript;
-import com.github.fabriciofx.fake.server.db.server.H2Server;
+import com.github.fabriciofx.fake.db.Server;
+import com.github.fabriciofx.fake.db.script.SqlScript;
+import com.github.fabriciofx.fake.db.server.H2Server;
 import com.jcabi.matchers.XhtmlMatchers;
 import javax.sql.DataSource;
 import org.cactoos.io.ResourceOf;
@@ -31,7 +31,7 @@ final class PhonebookTest {
     @Test
     void mustCreateAContact() throws Exception {
         try (
-            Server<DataSource> server = new H2Server(
+            Server<? extends DataSource> server = new H2Server(
                 new SqlScript(
                     new ResourceOf("phonebook/phonebook-h2.sql")
                 )
@@ -59,7 +59,7 @@ final class PhonebookTest {
     @Test
     void mustSearchAContact() throws Exception {
         try (
-            Server<DataSource> server = new H2Server(
+            Server<? extends DataSource> server = new H2Server(
                 new SqlScript(
                     new ResourceOf("phonebook/phonebook-h2.sql")
                 )
@@ -82,7 +82,7 @@ final class PhonebookTest {
     @Test
     void mustRenameAContact() throws Exception {
         try (
-            Server<DataSource> server = new H2Server(
+            Server<? extends DataSource> server = new H2Server(
                 new SqlScript(
                     new ResourceOf("phonebook/phonebook-h2.sql")
                 )
@@ -111,7 +111,7 @@ final class PhonebookTest {
     @Test
     void mustDoPagination() throws Exception {
         try (
-            Server<DataSource> server = new H2Server(
+            Server<? extends DataSource> server = new H2Server(
                 new SqlScript(
                     new ResourceOf("phonebook/phonebook-h2.sql")
                 )

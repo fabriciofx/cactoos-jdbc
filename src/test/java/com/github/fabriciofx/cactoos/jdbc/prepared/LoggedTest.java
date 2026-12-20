@@ -4,9 +4,9 @@
  */
 package com.github.fabriciofx.cactoos.jdbc.prepared;
 
+import com.github.fabriciofx.fake.db.source.H2Source;
+import com.github.fabriciofx.fake.db.text.RandomName;
 import com.github.fabriciofx.fake.logger.FakeLogger;
-import com.github.fabriciofx.fake.server.RandomName;
-import com.github.fabriciofx.fake.server.db.source.H2Source;
 import java.sql.Connection;
 import java.util.logging.Level;
 import java.util.logging.Logger;

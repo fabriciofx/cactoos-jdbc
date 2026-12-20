@@ -5,7 +5,7 @@
 package com.github.fabriciofx.cactoos.jdbc.scalar;
 
 import com.github.fabriciofx.cactoos.jdbc.query.QueryOf;
-import com.github.fabriciofx.fake.server.RandomName;
+import com.github.fabriciofx.fake.db.text.RandomName;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.Statement;

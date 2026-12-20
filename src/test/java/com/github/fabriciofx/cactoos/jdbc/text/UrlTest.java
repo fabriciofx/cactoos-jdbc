@@ -4,7 +4,7 @@
  */
 package com.github.fabriciofx.cactoos.jdbc.text;
 
-import com.github.fabriciofx.fake.server.db.source.H2Source;
+import com.github.fabriciofx.fake.db.source.H2Source;
 import org.cactoos.text.FormattedText;
 import org.junit.jupiter.api.Test;
 import org.llorllale.cactoos.matchers.Assertion;

@@ -10,9 +10,9 @@ import com.github.fabriciofx.cactoos.jdbc.query.Paginated;
 import com.github.fabriciofx.cactoos.jdbc.query.QueryOf;
 import com.github.fabriciofx.cactoos.jdbc.source.NoAuth;
 import com.github.fabriciofx.cactoos.jdbc.statement.Select;
-import com.github.fabriciofx.fake.server.Server;
-import com.github.fabriciofx.fake.server.db.script.SqlScript;
-import com.github.fabriciofx.fake.server.db.server.H2Server;
+import com.github.fabriciofx.fake.db.Server;
+import com.github.fabriciofx.fake.db.script.SqlScript;
+import com.github.fabriciofx.fake.db.server.H2Server;
 import java.sql.ResultSet;
 import javax.sql.DataSource;
 import org.cactoos.io.ResourceOf;
@@ -36,7 +36,7 @@ final class PaginationTest {
     @Test
     void paginated() throws Exception {
         try (
-            Server<DataSource> server = new H2Server(
+            Server<? extends DataSource> server = new H2Server(
                 new SqlScript(
                     new ResourceOf(
                         "phonebook/phonebook-h2.sql"
@@ -70,7 +70,7 @@ final class PaginationTest {
     @Test
     void count() throws Exception {
         try (
-            Server<DataSource> server = new H2Server(
+            Server<? extends DataSource> server = new H2Server(
                 new SqlScript(
                     new ResourceOf(
                         "phonebook/phonebook-h2.sql"
