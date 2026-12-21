@@ -36,9 +36,7 @@ final class SelectTest {
     void select() throws Exception {
         try (
             Session session = new NoAuth(
-                new H2Source(
-                    new RandomName().asString()
-                )
+                new H2Source(new RandomName())
             ).session()
         ) {
             new Update(
@@ -112,9 +110,7 @@ final class SelectTest {
     void any() throws Exception {
         try (
             Session session = new NoAuth(
-                new H2Source(
-                    new RandomName().asString()
-                )
+                new H2Source(new RandomName())
             ).session()
         ) {
             new Update(

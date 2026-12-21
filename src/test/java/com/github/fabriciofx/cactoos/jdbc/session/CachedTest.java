@@ -39,7 +39,7 @@ final class CachedTest {
     @Test
     void dontExposeUncommittedRowToAnotherSession() throws Exception {
         final Source source = new NoAuth(
-            new H2Source(new RandomName().asString())
+            new H2Source(new RandomName())
         );
         final Cache<Query, Table> cache = new CacheOf<>(new TableStore());
         try (
@@ -74,7 +74,7 @@ final class CachedTest {
     @Test
     void selectsRowCommittedAfterAnotherSessionCached() throws Exception {
         final Source source = new NoAuth(
-            new H2Source(new RandomName().asString())
+            new H2Source(new RandomName())
         );
         final Cache<Query, Table> cache = new CacheOf<>(new TableStore());
         try (
@@ -115,7 +115,7 @@ final class CachedTest {
         try (
             Session session = new Cached(
                 new NoAuth(
-                    new H2Source(new RandomName().asString())
+                    new H2Source(new RandomName())
                 ).session(),
                 new CacheOf<>(new TableStore())
             )
@@ -155,7 +155,7 @@ final class CachedTest {
     @Test
     void keepsCachedSelectOfUntouchedTableAfterCommit() throws Exception {
         final Source source = new NoAuth(
-            new H2Source(new RandomName().asString())
+            new H2Source(new RandomName())
         );
         final Cache<Query, Table> cache = new CacheOf<>(new TableStore());
         try (
@@ -194,7 +194,7 @@ final class CachedTest {
     @Test
     void forgetsRolledBackTablesOnNextCommit() throws Exception {
         final Source source = new NoAuth(
-            new H2Source(new RandomName().asString())
+            new H2Source(new RandomName())
         );
         final Cache<Query, Table> cache = new CacheOf<>(new TableStore());
         try (
@@ -239,7 +239,7 @@ final class CachedTest {
     void keepsColumnOrderOfCachedSelect() throws Exception {
         try (
             Session session = new Cached(
-                new NoAuth(new H2Source(new RandomName().asString())).session(),
+                new NoAuth(new H2Source(new RandomName())).session(),
                 new CacheOf<>(new TableStore())
             )
         ) {
@@ -265,7 +265,7 @@ final class CachedTest {
     void bindsParamsInOrderOfCachedSelect() throws Exception {
         try (
             Session session = new Cached(
-                new NoAuth(new H2Source(new RandomName().asString())).session(),
+                new NoAuth(new H2Source(new RandomName())).session(),
                 new CacheOf<>(new TableStore())
             )
         ) {
@@ -298,7 +298,7 @@ final class CachedTest {
     void doesNotShareCacheBetweenDistinctColumnOrders() throws Exception {
         try (
             Session session = new Cached(
-                new NoAuth(new H2Source(new RandomName().asString())).session(),
+                new NoAuth(new H2Source(new RandomName())).session(),
                 new CacheOf<>(new TableStore())
             )
         ) {
@@ -327,7 +327,7 @@ final class CachedTest {
     void doesNotShareCacheBetweenSwappedParamConditions() throws Exception {
         try (
             Session session = new Cached(
-                new NoAuth(new H2Source(new RandomName().asString())).session(),
+                new NoAuth(new H2Source(new RandomName())).session(),
                 new CacheOf<>(new TableStore())
             )
         ) {
@@ -370,7 +370,7 @@ final class CachedTest {
     void cachesSelectWithDoubleQuotedIdentifiers() throws Exception {
         try (
             Session session = new Cached(
-                new NoAuth(new H2Source(new RandomName().asString())).session(),
+                new NoAuth(new H2Source(new RandomName())).session(),
                 new CacheOf<>(new TableStore())
             )
         ) {

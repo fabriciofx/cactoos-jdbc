@@ -28,9 +28,7 @@ final class InsertTest {
     void insert() throws Exception {
         try (
             Session session = new NoAuth(
-                new H2Source(
-                    new RandomName().asString()
-                )
+                new H2Source(new RandomName())
             ).session()
         ) {
             new Update(

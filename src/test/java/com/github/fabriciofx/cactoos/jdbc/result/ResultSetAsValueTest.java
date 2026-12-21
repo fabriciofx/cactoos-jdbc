@@ -31,9 +31,7 @@ final class ResultSetAsValueTest {
     @Test
     void value() throws Exception {
         final Source source = new NoAuth(
-            new H2Source(
-                new RandomName().asString()
-            )
+            new H2Source(new RandomName())
         );
         try (Session session = source.session()) {
             new Update(

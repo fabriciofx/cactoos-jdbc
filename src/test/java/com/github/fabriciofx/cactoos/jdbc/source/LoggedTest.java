@@ -82,7 +82,7 @@ final class LoggedTest {
     void logAllSelectSteps() throws Exception {
         final FakeLogger logger = new FakeLogger();
         final Source source = new Logged(
-            new NoAuth(new H2Source(new RandomName().asString())),
+            new NoAuth(new H2Source(new RandomName())),
             "test",
             logger
         );

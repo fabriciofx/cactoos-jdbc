@@ -34,7 +34,7 @@ final class LoggedTest {
         final Logger logger = new FakeLogger();
         try (
             Session session = new Logged(
-                new NoAuth(new H2Source(new RandomName().asString())),
+                new NoAuth(new H2Source(new RandomName())),
                 "test",
                 logger
             ).session()

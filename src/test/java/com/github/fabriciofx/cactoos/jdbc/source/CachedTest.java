@@ -57,7 +57,7 @@ final class CachedTest {
         final FakeLogger logger = new FakeLogger();
         final Source source = new Logged(
             new Cached(
-                new NoAuth(new H2Source(new RandomName().asString())),
+                new NoAuth(new H2Source(new RandomName())),
                 new com.github.fabriciofx.cactoos.cache.base.Logged<>(
                     new CacheOf<>(new TableStore()),
                     "cache",
@@ -169,7 +169,7 @@ final class CachedTest {
         final FakeLogger logger = new FakeLogger();
         final Source source = new Logged(
             new Cached(
-                new NoAuth(new H2Source(new RandomName().asString())),
+                new NoAuth(new H2Source(new RandomName())),
                 new com.github.fabriciofx.cactoos.cache.base.Logged<>(
                     new CacheOf<>(new TableStore()),
                     "cache",
@@ -316,7 +316,7 @@ final class CachedTest {
     void retrievesCachedValueOnRepeatedSelect() throws Exception {
         try (
             Session session = new Cached(
-                new NoAuth(new H2Source(new RandomName().asString())),
+                new NoAuth(new H2Source(new RandomName())),
                 new CacheOf<>(new TableStore())
             ).session()
         ) {
@@ -347,7 +347,7 @@ final class CachedTest {
     void selectsRowInsertedAfterCaching() throws Exception {
         try (
             Session session = new Cached(
-                new NoAuth(new H2Source(new RandomName().asString())),
+                new NoAuth(new H2Source(new RandomName())),
                 new CacheOf<>(new TableStore())
             ).session()
         ) {
@@ -387,7 +387,7 @@ final class CachedTest {
     void selectsRowUpdatedAfterCaching() throws Exception {
         try (
             Session session = new Cached(
-                new NoAuth(new H2Source(new RandomName().asString())),
+                new NoAuth(new H2Source(new RandomName())),
                 new CacheOf<>(new TableStore())
             ).session()
         ) {
@@ -436,7 +436,7 @@ final class CachedTest {
     void dontSelectRowDeletedAfterCaching() throws Exception {
         try (
             Session session = new Cached(
-                new NoAuth(new H2Source(new RandomName().asString())),
+                new NoAuth(new H2Source(new RandomName())),
                 new CacheOf<>(new TableStore())
             ).session()
         ) {
@@ -474,7 +474,7 @@ final class CachedTest {
     void selectsDistinctValuesForDistinctParams() throws Exception {
         try (
             Session session = new Cached(
-                new NoAuth(new H2Source(new RandomName().asString())),
+                new NoAuth(new H2Source(new RandomName())),
                 new CacheOf<>(new TableStore())
             ).session()
         ) {
@@ -525,7 +525,7 @@ final class CachedTest {
     void selectsRowsInsertedByBatchAfterCaching() throws Exception {
         try (
             Session session = new Cached(
-                new NoAuth(new H2Source(new RandomName().asString())),
+                new NoAuth(new H2Source(new RandomName())),
                 new CacheOf<>(new TableStore())
             ).session()
         ) {
@@ -571,7 +571,7 @@ final class CachedTest {
     void selectsRowMergedAfterCaching() throws Exception {
         try (
             Session session = new Cached(
-                new NoAuth(new H2Source(new RandomName().asString())),
+                new NoAuth(new H2Source(new RandomName())),
                 new CacheOf<>(new TableStore())
             ).session()
         ) {
@@ -609,7 +609,7 @@ final class CachedTest {
     void dontSelectRowsTruncatedAfterCaching() throws Exception {
         try (
             Session session = new Cached(
-                new NoAuth(new H2Source(new RandomName().asString())),
+                new NoAuth(new H2Source(new RandomName())),
                 new CacheOf<>(new TableStore())
             ).session()
         ) {
@@ -644,7 +644,7 @@ final class CachedTest {
     void selectsJoinUpdatedAfterCaching() throws Exception {
         try (
             Session session = new Cached(
-                new NoAuth(new H2Source(new RandomName().asString())),
+                new NoAuth(new H2Source(new RandomName())),
                 new CacheOf<>(new TableStore())
             ).session()
         ) {
@@ -714,7 +714,7 @@ final class CachedTest {
         final Cache<Query, Table> cache = new CacheOf<>(new TableStore());
         try (
             Session session = new Cached(
-                new NoAuth(new H2Source(new RandomName().asString())),
+                new NoAuth(new H2Source(new RandomName())),
                 cache
             ).session()
         ) {
@@ -758,7 +758,7 @@ final class CachedTest {
     void selectsRowInsertedWithUppercaseTableName() throws Exception {
         try (
             Session session = new Cached(
-                new NoAuth(new H2Source(new RandomName().asString())),
+                new NoAuth(new H2Source(new RandomName())),
                 new CacheOf<>(new TableStore())
             ).session()
         ) {
@@ -789,7 +789,7 @@ final class CachedTest {
     @Test
     void selectsRowInsertedByAnotherSession() throws Exception {
         final Source source = new Cached(
-            new NoAuth(new H2Source(new RandomName().asString())),
+            new NoAuth(new H2Source(new RandomName())),
             new CacheOf<>(new TableStore())
         );
         try (Session first = source.session()) {
@@ -822,7 +822,7 @@ final class CachedTest {
     void dontSelectRowRolledBackAfterCaching() throws Exception {
         try (
             Session session = new Cached(
-                new NoAuth(new H2Source(new RandomName().asString())),
+                new NoAuth(new H2Source(new RandomName())),
                 new CacheOf<>(new TableStore())
             ).session()
         ) {
@@ -859,7 +859,7 @@ final class CachedTest {
     void selectsWithDefaultCache() throws Exception {
         try (
             Session session = new Cached(
-                new NoAuth(new H2Source(new RandomName().asString()))
+                new NoAuth(new H2Source(new RandomName()))
             ).session()
         ) {
             new Update(
@@ -884,7 +884,7 @@ final class CachedTest {
     void selectsRecreatedTableAfterDrop() throws Exception {
         try (
             Session session = new Cached(
-                new NoAuth(new H2Source(new RandomName().asString())),
+                new NoAuth(new H2Source(new RandomName())),
                 new CacheOf<>(new TableStore())
             ).session()
         ) {
@@ -922,7 +922,7 @@ final class CachedTest {
     void selectsRenamedColumnAfterAlter() throws Exception {
         try (
             Session session = new Cached(
-                new NoAuth(new H2Source(new RandomName().asString())),
+                new NoAuth(new H2Source(new RandomName())),
                 new CacheOf<>(new TableStore())
             ).session()
         ) {

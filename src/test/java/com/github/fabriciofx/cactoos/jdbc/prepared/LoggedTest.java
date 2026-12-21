@@ -27,9 +27,7 @@ final class LoggedTest {
     void logsColumnIndexesOfAnUpdate() throws Exception {
         final Logger logger = new FakeLogger();
         try (
-            Connection conn = new H2Source(
-                new RandomName().asString()
-            ).getConnection()
+            Connection conn = new H2Source(new RandomName()).getConnection()
         ) {
             new Logged(
                 new IndexedPrepared(conn.prepareStatement("VALUES 1"), 4),
@@ -50,9 +48,7 @@ final class LoggedTest {
     void logsColumnIndexesOfAnExecution() throws Exception {
         final Logger logger = new FakeLogger();
         try (
-            Connection conn = new H2Source(
-                new RandomName().asString()
-            ).getConnection()
+            Connection conn = new H2Source(new RandomName()).getConnection()
         ) {
             new Logged(
                 new IndexedPrepared(conn.prepareStatement("VALUES 1"), 2),

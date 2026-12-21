@@ -37,9 +37,7 @@ final class PooledTest {
     void pooled() throws Exception {
         final Source source = new Pooled(
             new NoAuth(
-                new H2Source(
-                    new RandomName().asString()
-                )
+                new H2Source(new RandomName())
             )
         );
         try (Session session = source.session()) {
