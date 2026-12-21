@@ -5,9 +5,9 @@
 package com.github.fabriciofx.cactoos.jdbc.scalar;
 
 import com.github.fabriciofx.cactoos.jdbc.query.QueryOf;
+import com.github.fabriciofx.fake.db.source.H2Source;
 import com.github.fabriciofx.fake.db.text.RandomName;
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.Statement;
 import org.junit.jupiter.api.Test;
 import org.llorllale.cactoos.matchers.Assertion;
@@ -23,9 +23,9 @@ final class HasViewsTest {
     @Test
     void findsViewAmongTables() throws Exception {
         try (
-            Connection connection = DriverManager.getConnection(
-                String.format("jdbc:h2:mem:%s", new RandomName().asString())
-            );
+            Connection connection = new H2Source(
+                new RandomName()
+            ).getConnection();
             Statement stmt = connection.createStatement()
         ) {
             stmt.execute("CREATE TABLE pilot (id INT, name VARCHAR(30))");
@@ -51,9 +51,9 @@ final class HasViewsTest {
     @Test
     void dontFindViewAmongPlainTables() throws Exception {
         try (
-            Connection connection = DriverManager.getConnection(
-                String.format("jdbc:h2:mem:%s", new RandomName().asString())
-            );
+            Connection connection = new H2Source(
+                new RandomName()
+            ).getConnection();
             Statement stmt = connection.createStatement()
         ) {
             stmt.execute("CREATE TABLE ship (id INT, model VARCHAR(30))");
